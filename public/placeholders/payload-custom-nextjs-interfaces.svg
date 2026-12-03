@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1240"/><stop offset="1" stop-color="#1B1F5E"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(242,239,232,0.06)"/></pattern></defs>
+<rect width="1600" height="1000" fill="url(#g)"/><rect width="1600" height="1000" fill="url(#grid)"/>
+<rect x="100" y="110" width="1400" height="800" rx="10" fill="rgba(2,2,5,0.35)" stroke="rgba(242,239,232,0.25)"/>
+<circle cx="130" cy="140" r="6" fill="#C6F36B"/><circle cx="150" cy="140" r="6" fill="rgba(242,239,232,0.3)"/><circle cx="170" cy="140" r="6" fill="rgba(242,239,232,0.3)"/>
+<rect x="200" y="132" width="560" height="16" rx="8" fill="rgba(242,239,232,0.1)"/>
+<rect x="140" y="220" width="410" height="176.66666666666666" rx="6" fill="rgba(255,255,255,0.03318364197530864)" stroke="rgba(242,239,232,0.18)"/>
+      <rect x="160" y="240" width="272.422046467764" height="10" rx="5" fill="#C6F36B"/>
+      <rect x="160" y="264" width="278.66502057613167" height="6" rx="3" fill="rgba(242,239,232,0.18)"/><rect x="580" y="220" width="410" height="176.66666666666666" rx="6" fill="rgba(255,255,255,0.06626774691358026)" stroke="rgba(242,239,232,0.18)"/>
+      <rect x="600" y="240" width="187.8938185871056" height="10" rx="5" fill="rgba(242,239,232,0.35)"/>
+      <rect x="600" y="264" width="265.4365097736626" height="6" rx="3" fill="rgba(242,239,232,0.18)"/><rect x="1020" y="220" width="410" height="176.66666666666666" rx="6" fill="rgba(255,255,255,0.047546296296296295)" stroke="rgba(242,239,232,0.18)"/>
+      <rect x="1040" y="240" width="159.83549811385458" height="10" rx="5" fill="rgba(242,239,232,0.35)"/>
+      <rect x="1040" y="264" width="262.1732767489712" height="6" rx="3" fill="rgba(242,239,232,0.18)"/><rect x="140" y="426.66666666666663" width="410" height="176.66666666666666" rx="6" fill="rgba(255,255,255,0.062019290123456784)" stroke="rgba(242,239,232,0.18)"/>
+      <rect x="160" y="446.66666666666663" width="273.66375171467763" height="10" rx="5" fill="rgba(242,239,232,0.35)"/>
+      <rect x="160" y="470.66666666666663" width="320.1253215020576" height="6" rx="3" fill="rgba(242,239,232,0.18)"/><rect x="580" y="426.66666666666663" width="410" height="176.66666666666666" rx="6" fill="rgba(255,255,255,0.07468672839506173)" stroke="rgba(242,239,232,0.18)"/>
+      <rect x="600" y="446.66666666666663" width="204.79524605624144" height="10" rx="5" fill="#C6F36B"/>
+      <rect x="600" y="470.66666666666663" width="244.5426440329218" height="6" rx="3" fill="rgba(242,239,232,0.18)"/><rect x="1020" y="426.66666666666663" width="410" height="176.66666666666666" rx="6" fill="rgba(255,255,255,0.050548611111111114)" stroke="rgba(242,239,232,0.18)"/>
+      <rect x="1040" y="446.66666666666663" width="243.6466478052126" height="10" rx="5" fill="rgba(242,239,232,0.35)"/>
+      <rect x="1040" y="470.66666666666663" width="209.67524434156377" height="6" rx="3" fill="rgba(242,239,232,0.18)"/><rect x="140" y="633.3333333333333" width="410" height="176.66666666666666" rx="6" fill="rgba(255,255,255,0.07460493827160494)" stroke="rgba(242,239,232,0.18)"/>
+      <rect x="160" y="653.3333333333333" width="270.6346236282579" height="10" rx="5" fill="rgba(242,239,232,0.35)"/>
+      <rect x="160" y="677.3333333333333" width="266.77312242798354" height="6" rx="3" fill="rgba(242,239,232,0.18)"/><rect x="580" y="633.3333333333333" width="410" height="176.66666666666666" rx="6" fill="rgba(255,255,255,0.051855709876543206)" stroke="rgba(242,239,232,0.18)"/>
+      <rect x="600" y="653.3333333333333" width="166.1758401920439" height="10" rx="5" fill="rgba(242,239,232,0.35)"/>
+      <rect x="600" y="677.3333333333333" width="221.08627829218108" height="6" rx="3" fill="rgba(242,239,232,0.18)"/><rect x="1020" y="633.3333333333333" width="410" height="176.66666666666666" rx="6" fill="rgba(255,255,255,0.06730092592592593)" stroke="rgba(242,239,232,0.18)"/>
+      <rect x="1040" y="653.3333333333333" width="220.6869641632373" height="10" rx="5" fill="#C6F36B"/>
+      <rect x="1040" y="677.3333333333333" width="246.8647119341564" height="6" rx="3" fill="rgba(242,239,232,0.18)"/>
+<g font-family="monospace" fill="rgba(242,239,232,0.75)" font-size="22" letter-spacing="4">
+<text x="100" y="70">CUSTOM NEXTJS INTERFACES</text>
+<text x="1500" y="70" text-anchor="end">P-04</text>
+<text x="100" y="960" font-size="18" fill="rgba(242,239,232,0.5)">PLACEHOLDER // REPLACE WITH 1600×1000 SCREENSHOT</text>
+</g>
+<path d="M60 40v40M40 60h40M1540 960v-40M1560 940h-40" stroke="#C6F36B" stroke-width="2"/>
+</svg>

@@ -1,0 +1,29 @@
+---
+title: How I migrate a website without downtime
+description: Staging, backups, DNS TTLs and the post-move audit, step by step. Placeholder post to replace.
+date: 2026-11-20
+tags: [Hosting, DNS, WordPress]
+placeholder: true
+---
+
+{/* TODO: REPLACE: placeholder article. Rewrite in the client's voice before publishing. */}
+
+## Back up twice
+
+One backup on the old host and one off-site. If you can't restore it, it isn't a backup.
+
+## Stage on the new host
+
+Bring the site up on the new server under a temporary URL and test forms, search, checkout and logins.
+
+## Lower the TTL early
+
+Drop DNS TTLs a day ahead so the cutover propagates in minutes, not hours.
+
+## Cut over and verify
+
+Switch the records, issue SSL, then check redirects, email records and Search Console.
+
+## Watch for a week
+
+Keep the old host alive until traffic, email and analytics all look normal.

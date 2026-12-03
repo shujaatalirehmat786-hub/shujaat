@@ -1,0 +1,24 @@
+---
+slug: zero-downtime-migrations
+title: Zero-Downtime Migrations
+description: Moving websites between hosts with staging, DNS cutover, SSL and backups planned up front.
+challenge: Sites had to move to new hosting without visitors, search engines or email noticing anything had changed.
+---
+
+{/* Source: CV "Handled website launches, hosting, DNS/SSL, migrations ... backups" and "Hosting & Delivery" skills. */}
+
+## Overview
+
+Migrations are where launches usually go wrong. I plan them like a launch sequence: staging first, then backups, then a low-TTL DNS cutover, SSL checks and a post-move audit.
+
+## Architecture
+
+<ArchitectureDiagram nodes="Old host | Backup | Staging | DNS cutover | New host" />
+
+## Solution
+
+- Full backups and a staging copy before anything moves
+- DNS TTLs lowered ahead of the cutover, with SSL issued on the new host
+- A post-migration check of redirects, forms, email records and Search Console
+
+{/* TODO: REPLACE: add real migrations (hosts, site counts, results). */}

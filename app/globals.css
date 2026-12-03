@@ -1,0 +1,695 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Altitude-driven tokens (registered so they can transition) */
+@property --sky-top {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1a0f0a;
+}
+@property --sky-bottom {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #3a1c12;
+}
+@property --ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f2efe8;
+}
+@property --muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #b9b4aa;
+}
+@property --kt-w {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 700;
+}
+@property --kt-wd {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 100;
+}
+
+:root {
+  /* fixed tokens */
+  --obsidian: #0a0a0b;
+  --paper: #f2efe8;
+  --graphite: #9a968e;
+  --ignition: #ff5a1f;
+  --ignition-ink: #1a0a03;
+  --ion: #6ee7f9;
+  --aurora: #c6f36b;
+
+  /* altitude tokens (overwritten by AtmosphereController) */
+  --sky-top: #1a0f0a;
+  --sky-bottom: #3a1c12;
+  --surface: rgba(255, 240, 225, 0.04);
+  --line: rgba(242, 239, 232, 0.16);
+  --ink: #f2efe8;
+  --muted: #b9b4aa;
+
+  --vel: 0;
+  --vel-abs: 0;
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  --rail: 0px;
+  --header-h: 0px;
+
+  color-scheme: dark;
+}
+
+/* Interior pages: fixed night palette */
+html[data-page="inner"] {
+  --sky-top: #07080f;
+  --sky-bottom: #0b0e1c;
+  --surface: rgba(255, 255, 255, 0.04);
+  --line: rgba(242, 239, 232, 0.14);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --rail: 84px;
+  }
+}
+@media (max-width: 1023px) {
+  :root {
+    --header-h: 44px;
+  }
+}
+
+@theme inline {
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --color-obsidian: var(--obsidian);
+  --color-paper: var(--paper);
+  --color-graphite: var(--graphite);
+  --color-ignition: var(--ignition);
+  --color-ion: var(--ion);
+  --color-aurora: var(--aurora);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+}
+
+/* ───────────────────────── Base */
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  /* colour lives on <html> so fixed z-index:-N scene layers paint above it */
+  background: var(--sky-bottom);
+  /* Must be on <html>, not only <body>: otherwise mobile browsers zoom the layout out to fit horizontally
+     overflowing content (the mission rail), which also makes vh units and fixed layers jump (layout shift). */
+  overflow-x: clip;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  /* No colour transition here: an inherited colour animating on <body> restyles every element on every frame. */
+}
+
+::selection {
+  background: var(--ignition);
+  color: var(--ignition-ink);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img,
+svg,
+canvas,
+video {
+  display: block;
+  max-width: 100%;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Fine pointers get the reticle; hide native cursor only where the reticle runs */
+html[data-cursor="on"],
+html[data-cursor="on"] * {
+  cursor: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ion);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+[data-atmosphere="light"] :focus-visible {
+  outline-color: #0b5cad;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -100px;
+  z-index: 1000;
+  background: var(--ignition);
+  color: var(--ignition-ink);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ───────────────────────── Atmosphere layers */
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
+}
+.grain {
+  position: fixed;
+  /* 116% of the viewport covers the ±3% keyframe drift; a 200% layer cost 4× the GPU memory/fill for nothing */
+  left: -8vw;
+  top: -8vh;
+  width: 116vw;
+  height: 116vh;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.06;
+  contain: strict;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+  will-change: transform;
+}
+@media (pointer: coarse) {
+  .grain {
+    animation: none;
+  }
+}
+html[data-motion="reduced"] .grain {
+  animation: none;
+}
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-3%, 2%);
+  }
+  40% {
+    transform: translate(2%, -3%);
+  }
+  60% {
+    transform: translate(-2%, -1%);
+  }
+  80% {
+    transform: translate(3%, 2%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+.scene-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+.scene-poster {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* ───────────────────────── Layout */
+.shell {
+  padding-left: calc(var(--rail) + var(--gutter));
+  padding-right: var(--gutter);
+}
+.section {
+  position: relative;
+  padding-block: clamp(6rem, 14vh, 11rem);
+}
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(0.75rem, 1.6vw, 1.5rem);
+}
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  padding-left: calc(var(--rail) + var(--gutter));
+  padding-right: var(--gutter);
+}
+.grid-overlay > div {
+  height: 100%;
+  background-image: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc((100% + clamp(0.75rem, 1.6vw, 1.5rem)) / 12));
+  opacity: 0.35;
+  mask-image: linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent);
+}
+
+/* ───────────────────────── Type */
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings:
+    "wdth" 100,
+    "opsz" 96;
+  letter-spacing: -0.035em;
+  line-height: 0.9;
+  text-wrap: balance;
+}
+.display-xl {
+  font-size: clamp(3.4rem, 11.5vw, 13rem);
+}
+.display-lg {
+  font-size: clamp(2.8rem, 7.6vw, 8.5rem);
+}
+.display-md {
+  font-size: clamp(2.1rem, 5vw, 5rem);
+}
+.display-sm {
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  line-height: 1;
+}
+.accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.lede {
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 46ch;
+}
+.muted {
+  color: var(--muted);
+}
+
+.kt-line {
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.kt-char {
+  display: inline-block;
+  font-variation-settings:
+    "wght" var(--kt-w),
+    "wdth" var(--kt-wd),
+    "opsz" 96;
+  transition: font-variation-settings 0.35s ease-out;
+}
+/* Below-the-fold kinetic headings wait for JS; the hero headline is never hidden (it is the LCP element). */
+html.js [data-kinetic="scroll"] {
+  opacity: 0;
+}
+
+/* ───────────────────────── Technical drawing language */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+.crop {
+  position: relative;
+}
+.crop::before,
+.crop::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: var(--ink);
+  border-style: solid;
+  opacity: 0.7;
+}
+.crop::before {
+  top: -8px;
+  left: -8px;
+  border-width: 1px 0 0 1px;
+}
+.crop::after {
+  bottom: -8px;
+  right: -8px;
+  border-width: 0 1px 1px 0;
+}
+.crop-all {
+  position: relative;
+}
+.crop-all > .cm {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid var(--ink);
+  opacity: 0.7;
+  pointer-events: none;
+}
+.crop-all > .cm.tl {
+  top: -8px;
+  left: -8px;
+  border-width: 1px 0 0 1px;
+}
+.crop-all > .cm.tr {
+  top: -8px;
+  right: -8px;
+  border-width: 1px 1px 0 0;
+}
+.crop-all > .cm.bl {
+  bottom: -8px;
+  left: -8px;
+  border-width: 0 0 1px 1px;
+}
+.crop-all > .cm.br {
+  bottom: -8px;
+  right: -8px;
+  border-width: 0 1px 1px 0;
+}
+
+.rule {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+}
+.dim-line {
+  position: relative;
+  height: 1px;
+  background: var(--line);
+}
+.dim-line::before,
+.dim-line::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 1px;
+  height: 9px;
+  background: var(--ink);
+  opacity: 0.6;
+}
+.dim-line::before {
+  left: 0;
+}
+.dim-line::after {
+  right: 0;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+.chip[aria-pressed="true"],
+.chip:hover {
+  border-color: var(--ink);
+}
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--sky-top);
+}
+
+.tag-sample {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  padding: 0.15rem 0.45rem;
+  border-radius: 3px;
+}
+
+/* ───────────────────────── Buttons */
+.btn {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 52px;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  transition:
+    color 0.4s ease,
+    border-color 0.3s,
+    opacity 0.2s,
+    transform 0.2s;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: var(--mx);
+  top: var(--my);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.6s cubic-bezier(0.08, 0.82, 0.17, 1);
+}
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: translate(-50%, -50%) scale(60);
+}
+.btn:hover,
+.btn:focus-visible {
+  color: var(--sky-top);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.btn-ignition {
+  background: var(--ignition);
+  border-color: var(--ignition);
+  color: var(--ignition-ink);
+}
+.btn-ignition::before {
+  background: var(--paper);
+}
+.btn-ignition:hover,
+.btn-ignition:focus-visible {
+  color: var(--obsidian);
+}
+.btn .arrow {
+  transition: transform 0.4s cubic-bezier(0.08, 0.82, 0.17, 1);
+}
+.btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+.shock {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--ignition);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.2);
+}
+
+.link-u {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.08, 0.82, 0.17, 1);
+}
+.link-u:hover,
+.link-u:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* ───────────────────────── Velocity-reactive media */
+/* [data-velocity] media are skewed/stretched directly by useScrollVelocity (visible ones only). */
+[data-velocity] {
+  will-change: transform;
+}
+
+/* Animations pause in sections that are off-screen (see components/effects/OffscreenPause). */
+[data-offscreen],
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}
+
+/* ───────────────────────── View transitions */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.7s;
+}
+::view-transition-new(root) {
+  animation: iris-in 0.8s cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+::view-transition-old(root) {
+  animation: fade-out 0.6s ease both;
+}
+@keyframes iris-in {
+  from {
+    clip-path: circle(0% at 50% 50%);
+  }
+  to {
+    clip-path: circle(150% at 50% 50%);
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+::view-transition-group(.morph) {
+  animation-duration: 600ms;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+@keyframes via-blur {
+  30% {
+    filter: blur(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ───────────────────────── Reduced motion global */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+}
+
+/* ───────────────────────── Print */
+@media print {
+  .atmosphere,
+  .grain,
+  .scene-canvas,
+  .scene-poster,
+  [data-chrome] {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+}

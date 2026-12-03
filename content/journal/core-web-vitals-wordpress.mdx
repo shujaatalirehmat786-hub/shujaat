@@ -1,0 +1,29 @@
+---
+title: A Core Web Vitals checklist for WordPress sites
+description: The order I work in when a WordPress site fails LCP, INP or CLS. Placeholder post to replace.
+date: 2026-10-14
+tags: [WordPress, Performance, SEO]
+placeholder: true
+---
+
+{/* TODO: REPLACE: placeholder article. Rewrite in the client's voice before publishing. */}
+
+## Measure before touching anything
+
+Start in Search Console's Core Web Vitals report and PageSpeed Insights field data. Lab scores are a hint. Field data is the verdict.
+
+## Fix LCP first
+
+The largest element is usually a hero image or a heading that waits for a web font. Serve the image at the right size, preload it, and stop lazy-loading anything above the fold.
+
+## Then INP
+
+Page builders and third-party scripts are the usual suspects. Delay what isn't needed for the first interaction and remove what isn't needed at all.
+
+## Finally CLS
+
+Give images and embeds explicit dimensions, reserve space for banners, and load fonts with a matching fallback.
+
+## Keep it green
+
+Re-check after each plugin update. Performance is a habit, not a one-off project.
