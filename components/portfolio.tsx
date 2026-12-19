@@ -72,8 +72,25 @@ export default function Portfolio() {
         </div>
       </section>
       <section id="Process" className={s.split}>
-        <div><p className={s.label}>03 / Process</p><h2>How I work</h2></div>
-        <div>{process.map(([title,copy],i)=><details key={title} open={i===0}><summary>{title}</summary><p>{copy}</p></details>)}</div>
+        <div><p className={s.label}>03 / Process</p><h2>How I work</h2>
+          <a href="#notes">Read my development notes ↓</a>
+        </div>
+        <div>
+          {process.map(([title,copy],i)=><details key={title} open={i===0}><summary>{title}</summary><p>{copy}</p></details>)}
+          <h3 id="notes" className="pt-12 pb-4">Development notes</h3>
+          <details id="wordpress-speed">
+            <summary>WordPress speed and Core Web Vitals</summary>
+            <p>Start with the page visitors actually land on. If the main image appears late, check when the browser requests it and whether a smaller file would work. Reserve space for images so the layout stays still. Test the menu and inquiry form on a phone to catch slow responses that a page load test can miss.</p>
+          </details>
+          <details id="woocommerce">
+            <summary>Launching a WooCommerce store</summary>
+            <p>Place a test order on a phone before launch. Check the shipping cost, payment confirmation, stock change and receipt. Then cancel the order and verify the refund flow. A working product page only covers the first step.</p>
+          </details>
+          <details id="migration">
+            <summary>Planning a website migration</summary>
+            <p>Back up the database and files, restore them on staging and check important URLs before switching hosts. For a live store, plan how to transfer orders placed during the move. Keep the old host available until forms, checkout and redirects work on the new one.</p>
+          </details>
+        </div>
       </section>
       <section id="Experiments" className={s.experiments}>
         <p className={s.label}>04 / Experiments</p>
@@ -86,7 +103,7 @@ export default function Portfolio() {
       </section>
       <section id="experience">
         <p className={s.label}>05 / Background</p><h2>Experience</h2>
-        {roles.map(([date,company,role,copy])=><article className={s.row} key={company}>
+        {roles.map(([date,company,role,copy],i)=><article id={["aonepos","independent","webloop","novamind","dallas-apartments"][i]} className={s.row} key={company}>
           <p className={s.date}>{date}</p><div><h3>{company}</h3><p>{role}</p></div><p>{copy}</p>
         </article>)}
         <div className={s.row}><p className={s.date}>2021 – 2025</p><h3>SZABIST University, Islamabad</h3><p>Bachelor of Science in Computer Science</p></div>
