@@ -4,18 +4,11 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 
 const DESKTOP_RADIUS = 235;
 const MOBILE_RADIUS = 150;
-const profile = "https://www.linkedin.com/in/shujaat-ali-rehmat-2ab917327/";
-const intro = "I build useful products, experiment with emerging technology, and turn the process into stories worth sharing.";
-const topics = {
-  About: "I’m Shujaat Ali Rehmat, a website developer and creative content specialist based in Rawalpindi and Islamabad.",
-  Work: "I build WordPress websites, WooCommerce stores and custom frontends for businesses.",
-  Process: "I connect website development with content planning, graphic design and short-form video editing.",
-  Experiments: "I explore how AI-assisted video creation can help businesses tell their stories in short clips.",
-};
+const topics = ["About", "Work", "Process", "Experiments"];
 
-function Action({ children }: { children: string }) {
+function Action({ href, children }: { href: string; children: string }) {
   return (
-    <a className="action inline-flex items-center rounded-full bg-white" href={profile} target="_blank" rel="noreferrer">
+    <a className="action inline-flex items-center rounded-full bg-white" href={href}>
       {children}
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
         <path d="M3 13 13 3M3 3h10v10" />
@@ -109,19 +102,27 @@ export default function GlassHero() {
             Shujaat Ali Rehmat
           </a>
           <div className="topics">
-            {Object.keys(topics).map(name => (
+            {topics.map(name => (
               <a key={name} href={"#" + name} aria-current={topic === name ? "location" : undefined}>{name}</a>
             ))}
           </div>
-          <Action>Let's talk</Action>
+          <Action href="#contact">Discuss your project</Action>
         </nav>
       </header>
-      <h1 id="headline" className="relative">
-        {["Building", "Beyond", "Possible."].map(line => <span className="block" key={line}>{line}</span>)}
-      </h1>
+      <p className="slogan relative">
+        <span className="block">Building</span>{" "}
+        <span className="block">Beyond</span>{" "}
+        <span className="block">Possible.</span>
+      </p>
       <div className="intro relative">
-        <p aria-live="polite">{Object.prototype.hasOwnProperty.call(topics, topic) ? topics[topic as keyof typeof topics] : intro}</p>
-        <Action>Explore my work</Action>
+        <h1 id="headline">Freelance WordPress &amp; Next.js Developer</h1>
+        <p>
+          I’m Shujaat Ali Rehmat.{" "}
+          <span className="intro-detail">Since 2022, I’ve worked on more than 80 websites and landing pages. </span>
+          <span className="intro-services">I build online stores, fix slow WordPress sites and help apartment teams turn social campaigns into leasing inquiries.</span>
+          <span className="intro-detail intro-location"> Based in Pakistan, I work with clients worldwide.</span>
+        </p>
+        <Action href="#Work">Explore my work</Action>
       </div>
       <p className="manifesto absolute">BUILDING THE<br />NEXT VERSION<br />IN PUBLIC</p>
     </section>
