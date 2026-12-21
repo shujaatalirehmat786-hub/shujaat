@@ -10,7 +10,7 @@
     "name": "Dubai Tyre Shop",
     "url": "https://www.dubaityreshop.com/",
     "category": "Commerce",
-    "image": null
+    "image": "/projects/dubai-tyre-shop.webp"
   },
   {
     "name": "Daisor",
@@ -76,13 +76,13 @@
     "name": "Creek Side Apartments",
     "url": "https://creekside-apartment.com/",
     "category": "Real estate",
-    "image": null
+    "image": "/projects/creek-side-apartments.webp"
   },
   {
     "name": "Canyon Oaks",
     "url": "https://www.canyonoaksdesoto.com/",
     "category": "Real estate",
-    "image": null
+    "image": "/projects/canyon-oaks.webp"
   },
   {
     "name": "Mountain Park Tours",
