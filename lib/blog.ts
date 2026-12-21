@@ -14,9 +14,12 @@ export type Post = {
   title: string;
   date: string;
   excerpt: string;
+  description: string;
   tags: string[];
   coverImage?: string;
   coverAlt?: string;
+  coverWidth: number;
+  coverHeight: number;
   draft: boolean;
   minutes: number;
   source: string;
@@ -34,13 +37,16 @@ function readPost(file: string): Post | null {
   const fields = parse(header[1]);
   if (fields?.draft === true && process.env.NODE_ENV === "production") return null;
 
-  const { title, date, excerpt, tags, coverImage, coverAlt, draft = false } = fields ?? {};
+  const {
+    title, date, excerpt, description = excerpt, tags, coverImage, coverAlt,
+    coverWidth = 1200, coverHeight = 630, draft = false,
+  } = fields ?? {};
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
     throw new Error(`${file}: use a lowercase, hyphenated slug`);
   }
-  if (!nonempty(title) || !nonempty(excerpt) || !Array.isArray(tags) ||
+  if (!nonempty(title) || !nonempty(excerpt) || !nonempty(description) || !Array.isArray(tags) ||
       !tags.length || !tags.every(nonempty) || typeof draft !== "boolean") {
-    throw new Error(`${file}: check title, excerpt, tags and draft in frontmatter`);
+    throw new Error(`${file}: check title, excerpt, description, tags and draft in frontmatter`);
   }
   if (!nonempty(date) || !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
       !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date) {
@@ -53,9 +59,16 @@ function readPost(file: string): Post | null {
   if (coverAlt !== undefined && !nonempty(coverAlt)) {
     throw new Error(`${file}: coverAlt must describe the cover image`);
   }
+  if ((fields.coverWidth === undefined) !== (fields.coverHeight === undefined) ||
+      ![coverWidth, coverHeight].every(size => Number.isInteger(size) && size > 0)) {
+    throw new Error(`${file}: specify both coverWidth and coverHeight in pixels`);
+  }
   const source = text.slice(header[0].length).trim();
   const minutes = Math.max(1, Math.ceil(source.split(/\s+/).length / 200));
-  return { slug, title, date, excerpt, tags, coverImage, coverAlt, draft, minutes, source };
+  return {
+    slug, title, date, excerpt, description, tags, coverImage, coverAlt,
+    coverWidth, coverHeight, draft, minutes, source,
+  };
 }
 
 export function getPosts(): Post[] {
@@ -83,12 +96,13 @@ export const subtitle = "Notes on WordPress, Next.js, performance and building f
 
 export function blogMetadata(post?: Post): Metadata {
   const title = `${post?.title ?? "Writing."} | ${site.name}`;
-  const description = post?.excerpt ?? subtitle;
+  const description = post?.description ?? subtitle;
   const url = blogUrl(post);
   const cover = post ?? getPosts()[0];
   const images = [{
     url: socialImage(cover),
     alt: cover?.coverImage ? cover.coverAlt || cover.title : site.name,
+    ...(cover?.coverImage && { width: cover.coverWidth, height: cover.coverHeight }),
   }];
   return {
     title,

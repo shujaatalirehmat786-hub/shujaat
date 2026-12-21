@@ -65,7 +65,7 @@ export default async function BlogPost({ params }: Props) {
     mainEntityOfPage: blogUrl(post),
     url: blogUrl(post),
     headline: post.title,
-    description: post.excerpt,
+    description: post.description,
     datePublished: post.date,
     image: socialImage(post),
     author: { "@type": "Person", "@id": site.url + "#person", name: site.name, url: site.url },
@@ -86,7 +86,8 @@ export default async function BlogPost({ params }: Props) {
         </div>
         {post.coverImage && (
           <Image className={s.cover} src={post.coverImage} alt={post.coverAlt || post.title}
-            width={1200} height={630} sizes="(max-width: 1240px) 90vw, 1100px" priority />
+            width={post.coverWidth} height={post.coverHeight}
+            sizes="(max-width: 1240px) 90vw, 1100px" priority />
         )}
         <div className={s.prose}><Article components={components} /></div>
       </article>

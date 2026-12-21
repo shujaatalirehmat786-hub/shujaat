@@ -15,7 +15,8 @@ function PostCard({ post, featured = false }: { post: Post; featured?: boolean }
         {post.coverImage && (
           <div className={s.art}>
             <Image src={post.coverImage} alt={post.coverAlt || post.title}
-              fill priority={featured} sizes={`(max-width: ${featured ? 960 : 700}px) 100vw, 46vw`} />
+              width={post.coverWidth} height={post.coverHeight}
+              priority={featured} sizes={`(max-width: ${featured ? 960 : 700}px) 100vw, 46vw`} />
           </div>
         )}
         <div className={s.copy}>

@@ -1,0 +1,141 @@
+---
+title: "How to Improve Core Web Vitals on WordPress"
+date: "2026-12-21"
+excerpt: "Find what delays a photo, slows a tap or shifts a button."
+description: "Diagnose a slow WordPress page, prioritize image and script fixes, then compare mobile LCP, INP and CLS using lab and field data."
+tags: [WordPress, Core Web Vitals]
+coverImage: /images/blog/core-web-vitals-wordpress-hero.webp
+coverAlt: "Mobile WordPress store displaying a running shoe beside a speedometer"
+coverWidth: 1536
+coverHeight: 1024
+draft: false
+---
+
+A shopper opens a product page on her phone. The price appears immediately, but the photo takes several seconds. She taps a size and nothing seems to happen. Just as she reaches for **Add to cart**, a delivery banner pushes the button down.
+
+Those three frustrations point to three different problems. Compressing the photo might help with the first. It won’t tell you why the size selector stalled or what moved the button.
+
+To improve WordPress Core Web Vitals, start with one page template and one action visitors care about. Check which metric needs attention, reproduce the problem on mobile, then test one change against the original page. Here’s how to decide what to fix first.
+
+## Choose a template that matters to your business
+
+If most customers arrive on product pages, start with a product page. If you sell services, pick a landing page that brings in enquiries. A homepage speed test can miss the booking widget, gallery or form that visitors use to become customers.
+
+Choose two URLs that share the template. Use one to investigate the problem and the other to check whether your fix works across different content. For example, pair a shoe with six colour options and a shoe with one. If only the first page struggles, the variation picker deserves a closer look.
+
+### Record your mobile baseline
+
+Open [PageSpeed Insights](https://pagespeed.web.dev/), enter the public URL and select mobile. Start with the section showing what real visitors experienced. Look for the label that tells you whether the numbers cover **this URL** or the entire **origin**.
+
+Google’s [PageSpeed Insights documentation](https://developers.google.com/speed/docs/insights/v5/about) explains why this matters. When a URL has too few samples, the report can show data across the site. A busy blog can dominate that average picture even if your product pages have a problem. Record the scope beside the numbers.
+
+Use these [Core Web Vitals thresholds](https://web.dev/articles/vitals) to read the results. Google evaluates the 75th percentile separately for mobile and desktop. A mobile LCP of 2.5 seconds at that percentile means at least three quarters of measured mobile visits reached that milestone within 2.5 seconds.
+
+| Metric | What visitors experience | Good | Poor |
+| --- | --- | --- | --- |
+| Largest Contentful Paint (LCP) | How soon the largest visible image or text block appears | 2.5 s or less | Over 4 s |
+| Interaction to Next Paint (INP) | How quickly the page shows a response to input | 200 ms or less | Over 500 ms |
+| Cumulative Layout Shift (CLS) | How much visible content moves unexpectedly | 0.1 or less | Over 0.25 |
+
+Values between the two limits need improvement. If the report shows no field data, leave that entry blank. You can still use the lab test lower on the page to investigate loading problems and record interactions yourself.
+
+## Diagnose each metric
+
+<figure>
+  <img src="/images/blog/core-web-vitals-wordpress-2.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="LCP measures when the main photo appears, INP tracks the response to a tap, and CLS measures unexpected movement when a banner appears" />
+</figure>
+
+### Slow LCP on WordPress: what held up the largest element?
+
+Open the page in Chrome, launch DevTools and record a reload in the Performance panel. Select the LCP marker to identify the element. Check this on a narrow screen. A desktop banner might disappear on mobile, leaving the heading or first product photo as the largest element.
+
+If the photo is the LCP element, find its request in the Network panel. The timing tells you which part of the WordPress setup to investigate. Google’s [LCP guide](https://web.dev/articles/optimize-lcp) breaks the wait into four parts.
+
+| What you see | Where to look first |
+| --- | --- |
+| The browser waits a long time for the HTML. | Check the page cache and server response for a logged-out visitor. |
+| The HTML arrives quickly, but the image request starts late. | Inspect lazy loading, slider scripts and CSS background images. |
+| The image request starts early but takes a long time to finish. | Check the downloaded file size and image dimensions. |
+| The image finishes downloading but stays hidden. | Look for a fade-in effect, hidden gallery or script waiting to run. |
+
+Suppose the gallery waits for JavaScript to insert the first photo. Ask your developer to put that photo in the initial HTML and let the slider controls load separately. Check the page source for the image URL before and after the edit. Then confirm in the Network panel that the request starts earlier.
+
+If the image is already in the HTML, inspect its loading attribute. Exclude a confirmed above-the-fold LCP image from lazy loading. Keep lazy loading for photos further down the page. Check the final markup after clearing the cache because an optimisation plugin can rewrite what the theme outputs.
+
+For an oversized download, compare the displayed width with the file the phone actually receives. A 390-pixel-wide image on a high-density screen may reasonably need a wider source. If every device gets the same 4,000-pixel original, inspect the responsive image settings. The [WordPress attachment image function](https://developer.wordpress.org/reference/functions/wp_get_attachment_image/) can generate alternative image widths and sizing information from Media Library assets.
+
+If the heading is the LCP element, repeat the recording with a system font on staging. If the text appears much earlier, investigate font loading before spending time on the gallery.
+
+### High WordPress INP: which tap feels slow?
+
+Open the mobile menu, apply a filter, select a size and add an item to the cart. Record the sequence in Chrome’s Performance panel. A standard page-load test never taps those controls, so it can miss the delay that frustrates a shopper.
+
+Select a slow interaction in the recording. Look for where the time goes using the three phases in Google’s [INP guide](https://web.dev/articles/optimize-inp).
+
+- **Before the tap gets processed.** Another script may be keeping the browser busy. If a chat widget starts at the same moment, repeat the test on staging with that widget disabled.
+- **While the code runs.** A size selector may rebuild every colour option and recalculate prices on each tap. Check whether it can update only the options affected by the selection.
+- **Before the next frame appears.** The browser may spend time laying out a large product grid. Try displaying fewer products at once and compare the same filter interaction.
+
+Pay attention to the difference between acknowledging a tap and completing a request. A cart can immediately show “Adding…” while the server checks stock. Show “Added” only after the server confirms success. Test the out-of-stock path too. A shopper needs a clear way to recover if the last pair sells.
+
+If the problem appears only on store pages, include that interaction in your [WooCommerce](/#woocommerce) development brief. “Tap size 42 while the gallery loads on mobile” gives a developer a repeatable test.
+
+### High CLS: what pushed the page out of place?
+
+Record a fresh visit with the cookie notice visible. Then scroll, wait for reviews to appear and open the product gallery. Watch the layout shift track in DevTools. Select a shift and compare the frames immediately before and after it.
+
+The element that moves may be innocent. If the buy button drops by the height of a delivery message, look directly above the button. The theme may have inserted that message after checking the customer’s location.
+
+Reserve space for the message in the original layout. Check how it wraps on a small phone and what happens when there’s no offer. A fixed strip that fits “Free shipping” can clip a longer delivery estimate.
+
+For photos, supply width and height attributes so the browser can reserve the correct proportions. For review widgets, try a placeholder that matches the loaded summary. Google’s [layout shift guide](https://web.dev/articles/optimize-cls) explains how to handle content that arrives after the initial page load.
+
+## Change one variable at a time
+
+Use a staging copy with the same theme, plugins and representative content. Keep a record of the original setting so you can undo the change. If staging uses different hosting or caching, compare both versions on staging and confirm the result again after release.
+
+### Worked example — a product photo that appears late
+
+<figure>
+  <img src="/images/blog/core-web-vitals-wordpress-3.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="The main running shoe photo loads before the smaller gallery thumbnails on a mobile product page" />
+</figure>
+
+These figures illustrate how to interpret a test. They’re hypothetical.
+
+Imagine a mobile recording shows that the first product photo starts downloading 1.8 seconds after navigation. The download itself takes only 0.3 seconds. Even cutting that download time in half would save just 0.15 seconds. The bigger opportunity is finding out why the browser waited to ask for the photo.
+
+You find that a plugin applies lazy loading to every gallery image. On staging, exclude only the first visible photo. Keep the file, theme, network settings and browser cache conditions unchanged. Run each version three times.
+
+| Mobile lab test | Run 1 | Run 2 | Run 3 | Median LCP |
+| --- | --- | --- | --- | --- |
+| Original gallery | 4.2 s | 3.9 s | 4.1 s | 4.1 s |
+| First photo excluded from lazy loading | 2.8 s | 3.0 s | 2.9 s | 2.9 s |
+
+The median improved by 1.2 seconds. Now check the recording. Did the image request actually start earlier? If it started at the same time, the faster result needs another explanation. Repeat the comparison and check whether one version had a warm server cache.
+
+Even with the improvement, 2.9 seconds still exceeds the good LCP threshold. Use the new recording to choose the next test. If the photo now downloads early but stays hidden, inspect the gallery’s reveal animation.
+
+When several templates share the same gallery, make the change in the shared component. A [WordPress theme developer](/#Work) can also check that the fix survives theme updates.
+
+## Verify in the field
+
+After release, open the public page on a phone while logged out. Check the second URL you picked at the start. Select a variation, add it to the cart and confirm the price and quantity. On a service site, submit a test enquiry and confirm it arrives.
+
+Keep a short release log so you can interpret the next report.
+
+| When | What to record |
+| --- | --- |
+| Before release | URLs, device type, field data scope, three metrics and the action that felt slow |
+| On release day | Exact change, release time, repeat lab results and whether the customer task worked |
+| After one week | Early field trend, customer reports and any other changes made that week |
+| After a full 28 days | Mobile field results for the same scope, plus any remaining slow interactions |
+
+PageSpeed Insights uses a rolling 28-day window. The day after release, most of that window still covers the old page. Give the new version a full window before comparing it with your baseline. If the report switches from origin to URL data, start a new comparison for that URL.
+
+If the lab result improves and field results stay flat, revisit the devices and actions you tested. A returning visitor with a saved delivery address may see a different banner from a first-time visitor. A shopper who opens five filters gives the site more chances to stall than someone who reads one product description and leaves.
+
+### Want a second look at a slow WordPress page?
+
+[Request a WordPress speed review](/#contact). Send one public URL, the phone or browser you used and the exact action that felt slow. A note like “The price freezes when I switch from medium to large” gives me a place to start, even if PageSpeed Insights has no data for that page.
+
+For more practical guides, browse my [field notes for website owners](/blog).

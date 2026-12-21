@@ -3,7 +3,6 @@ const retiredPages = {
   "/cv": "experience",
   "/contact": "contact",
   "/journal": "notes",
-  "/journal/core-web-vitals-wordpress": "wordpress-speed",
   "/journal/zero-downtime-migration": "migration",
   "/work/dallas-apartment-communities": "dallas-apartments",
   "/work/aonepos-web-modernisation": "aonepos",
@@ -16,9 +15,16 @@ const retiredPages = {
 /** @type {import('next').NextConfig} */
 module.exports = {
   async redirects() {
-    return Object.entries(retiredPages).map(([source, fragment]) => ({
-      source, destination: "/#" + fragment, permanent: true,
-    }));
+    return [
+      {
+        source: "/journal/core-web-vitals-wordpress",
+        destination: "/blog/core-web-vitals-wordpress",
+        permanent: true,
+      },
+      ...Object.entries(retiredPages).map(([source, fragment]) => ({
+        source, destination: "/#" + fragment, permanent: true,
+      })),
+    ];
   },
   async headers() {
     return ["/index.md", "/llms.txt"].map(source => ({
