@@ -25,4 +25,4 @@ Add the rest of your article here.
 3. Run `npm ci` on a fresh checkout, then `npm run dev`. Visit `/blog` to preview drafts. Only use MDX from trusted authors because it can run code during the build.
 4. To publish, set `draft: false`, run `npm run build`, then commit and push the post and its images to `main`. The deployment updates the listing, previous/next links and sitemap. Dates control sorting, not scheduled publication.
 
-Delete the two `sample-*.mdx` files or set their drafts to true to remove them from production. Keep private material out of the repository and public image folder.
+To unpublish a post, set `draft: true` and redeploy. Keep private material out of the repository and public image folder.
