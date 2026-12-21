@@ -1,0 +1,41 @@
+---
+title: "Where old links go after a redesign"
+date: "2026-12-03"
+excerpt: "A redirect map keeps old bookmarks useful after a redesign."
+tags: [Next.js, Redirects, Sample post]
+coverImage: /images/blog/redirects.png
+coverAlt: "Two linked browser windows with an arrow pointing from the old page to the new one"
+draft: false
+---
+
+Imagine sending a client a link to your work in March. In June you redesign your site. In September the client finally has a project and clicks the link in that old email.
+
+It’s easy to check every item in the new navigation and still miss that visitor.
+
+## Start with the links people already have
+
+Collect old addresses from your sitemap, proposals, social profiles and email signature. Beside each one, write the destination that answers the same question. A work archive might now be a section of the homepage. A tutorial could have a new address on the blog.
+
+For a portfolio with a work section called `Work`, a single permanent redirect in `next.config.js` can look like this.
+
+```js
+module.exports = {
+  async redirects() {
+    return [
+      {
+        source: "/work",
+        destination: "/#Work",
+        permanent: true,
+      },
+    ];
+  },
+};
+```
+
+The capital W matters. The fragment must match the section’s ID. Check the [Next.js redirect reference](https://nextjs.org/docs/14/app/api-reference/next-config-js/redirects) before adding the rule to an existing list.
+
+## Open the old email
+
+Test the link in a fresh browser session. Check that the right section is visible, that you can read its heading on a small screen and that the next action still works.
+
+If you later publish a dedicated work page at the old address, remove the redirect in the same release. Otherwise the old rule can keep sending visitors past the very page you just built.
