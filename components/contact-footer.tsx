@@ -1,10 +1,17 @@
 import s from "../app/portfolio.module.css";
 
+const email = "shujaatalirehmat786@gmail.com";
+const gmailCompose = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
+
 export default function ContactFooter() {
   return (
     <footer id="contact">
       <p className={s.label}>06 / Contact</p><h2>Let’s talk.</h2>
-      <a href="mailto:shujaatalirehmat786@gmail.com">shujaatalirehmat786@gmail.com ↗</a>
+      <a href={gmailCompose} target="_blank" rel="noreferrer"
+        aria-label={`Email ${email} in Gmail (opens in a new tab)`}
+        title="Compose in Gmail">
+        {email} ↗
+      </a>
       <br />
       <a href="https://wa.me/923475638070" target="_blank" rel="noreferrer">WhatsApp · 0347 5638070 ↗</a>
       <div>
