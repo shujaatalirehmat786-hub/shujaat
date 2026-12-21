@@ -1,5 +1,6 @@
 import s from "../app/portfolio.module.css";
 import ContactFooter from "./contact-footer";
+import WebsiteShowcase from "./website-showcase";
 
 const roles = [
   ["Dec 2025 – Present", "AONEPOS Software Solutions", "WordPress Developer", "I modernize WordPress sites, develop custom themes and plugins, and improve security, search visibility and Core Web Vitals."],
@@ -72,6 +73,7 @@ export default function Portfolio() {
           </article>)}
         </div>
       </section>
+      <WebsiteShowcase />
       <section id="Process" className={s.split}>
         <div><p className={s.label}>03 / Process</p><h2>How I work</h2>
           <a href="#notes">Read my development notes ↓</a>

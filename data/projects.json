@@ -1,0 +1,112 @@
+[
+  {
+    "name": "Alexander Academy",
+    "featured": 1,
+    "url": "https://alexanderacademy.com/",
+    "category": "Education",
+    "image": "/projects/alexander-academy.webp"
+  },
+  {
+    "name": "Dubai Tyre Shop",
+    "url": "https://www.dubaityreshop.com/",
+    "category": "Commerce",
+    "image": null
+  },
+  {
+    "name": "Daisor",
+    "url": "https://daisor.com/",
+    "category": "Business",
+    "image": "/projects/daisor.webp"
+  },
+  {
+    "name": "Bright Horizon Real Estate",
+    "url": "https://www.brighthorizonrealestate.com/",
+    "category": "Real estate",
+    "image": "/projects/bright-horizon-real-estate.webp"
+  },
+  {
+    "name": "Novamind",
+    "url": "https://novamindsmc.com/",
+    "category": "Business",
+    "image": "/projects/novamind.webp"
+  },
+  {
+    "name": "Bibi Hajira Foundation",
+    "url": "https://bibihajirafoundation.org/",
+    "category": "Nonprofit",
+    "image": "/projects/bibi-hajira-foundation.webp"
+  },
+  {
+    "name": "Precision Business Services",
+    "url": "https://precisionbusinessservices.net/",
+    "category": "Business",
+    "image": "/projects/precision-business-services.webp"
+  },
+  {
+    "name": "Fulton Property Rentals",
+    "url": "https://fultonpropertyrentals.com/",
+    "category": "Real estate",
+    "image": "/projects/fulton-property-rentals.webp"
+  },
+  {
+    "name": "Darksense",
+    "url": "https://learn.darksense.ca/",
+    "category": "Education",
+    "image": "/projects/darksense.webp"
+  },
+  {
+    "name": "Shadywood Apartments",
+    "url": "https://shadywoodapartments.com/",
+    "category": "Real estate",
+    "image": "/projects/shadywood-apartments.webp"
+  },
+  {
+    "name": "Mandalay Palms",
+    "url": "https://www.mandalaypalmsdallas.com/",
+    "category": "Real estate",
+    "image": "/projects/mandalay-palms.webp"
+  },
+  {
+    "name": "La Playa Apartment",
+    "url": "https://www.laplayaapartment.com/",
+    "category": "Real estate",
+    "image": "/projects/la-playa-apartment.webp"
+  },
+  {
+    "name": "Creek Side Apartments",
+    "url": "https://creekside-apartment.com/",
+    "category": "Real estate",
+    "image": null
+  },
+  {
+    "name": "Canyon Oaks",
+    "url": "https://www.canyonoaksdesoto.com/",
+    "category": "Real estate",
+    "image": null
+  },
+  {
+    "name": "Mountain Park Tours",
+    "url": "https://mountainparktours.com/",
+    "category": "Travel",
+    "image": "/projects/mountain-park-tours.webp"
+  },
+  {
+    "name": "Mountain Top Park",
+    "url": "https://mountaintoppark.com/",
+    "category": "Travel",
+    "image": "/projects/mountain-top-park.webp"
+  },
+  {
+    "name": "AOne POS",
+    "featured": 2,
+    "url": "https://aonepos.com/",
+    "category": "Commerce",
+    "image": "/projects/aone-pos.webp"
+  },
+  {
+    "name": "Helping Funds Foundation",
+    "url": "https://helpingfundsfoundation.org/",
+    "category": "Nonprofit",
+    "image": "/projects/helping-funds-foundation.webp"
+  }
+]
