@@ -108,6 +108,7 @@ export function blogMetadata(post?: Post): Metadata {
     title,
     description,
     alternates: { canonical: url },
+    ...(post?.draft && { robots: { index: false, follow: false } }),
     openGraph: {
       title, description, url, images, siteName: site.name,
       ...(post

@@ -31,6 +31,7 @@ export function generateMetadata({ params }: Props) {
 
 // A standalone Markdown image can use its optional title as a visible caption.
 const components = {
+  Image,
   p({ children }: ComponentProps<"p">) {
     if (isValidElement<ComponentProps<"img">>(children) && children.type === "img") {
       return (
