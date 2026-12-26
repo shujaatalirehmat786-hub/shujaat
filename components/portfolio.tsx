@@ -10,10 +10,11 @@ const roles = [
   ["Jun 2024 – Sep 2025", "Dallas Apartments", "Marketing Manager", "I managed apartment websites and planned local search and social campaigns for Dallas and DeSoto, Texas. I also supported Meta Ads and wrote promotions for leasing offers."],
 ];
 
-const work = [
-  ["01", "Social media marketing", "I plan social media content and run Meta Ads (Facebook and Instagram) for apartment communities in Dallas and DeSoto. I track which campaigns bring in real leasing leads and use those results to make the next one better."],
-  ["02", "Web Developer", "I build responsive Custom / WordPress websites with custom themes and plugins. I focus on fast loading, Core Web Vitals, mobile-friendly layouts and on-page SEO so every site is easy to find and easy to use."],
-  ["03", "GRAPHIC DESIGN", "I design social media posts, ad creatives and website graphics in Figma, Photoshop and Illustrator. Every design follows the brand's look, so the ads, posts and landing pages all feel like one business."],
+const specialties = [
+  { art: 3, title: "WordPress Developer", copy: "I build WooCommerce stores and customize WordPress with Elementor Pro and Advanced Custom Fields (ACF). I also handle updates, backups and ongoing maintenance." },
+  { art: 4, title: "Digital Marketing Specialist", copy: "I plan lead generation around search intent. I use Google Search Console and Google Analytics to spot technical SEO issues and refine on-page content and inquiry forms." },
+  { art: 0, title: "Social Media Manager", copy: "For apartment communities in Dallas and DeSoto, I planned content calendars and supported Facebook and Instagram ad campaigns to engage renters and generate leasing inquiries." },
+  { art: 2, title: "Graphic Designer", copy: "I use Canva and Adobe Photoshop to create social media graphics, ads and promotional banners that carry a business’s visual identity from the first post to the landing page." },
 ];
 
 const process = [
@@ -49,6 +50,19 @@ function Drawing({ index }: { index: number }) {
         <path d="M86 62h188M144 198h72"/>
         {[86,180,274].map(x=><rect key={x} x={x-5} y="57" width="10" height="10" fill="#effaff"/>)}
       </g>}
+      {index === 3 && <g transform="translate(180 135) rotate(-10)">
+        <rect x="-68" y="-64" width="168" height="154" rx="8" fill="#98caeb"/>
+        <rect x="-90" y="-86" width="168" height="154" rx="8" fill="#f6fcff"/>
+        <path d="M-90-60H78M-78-73h6m6 0h6m6 0h6M-70-40h128v40H-70Z" fill="#a6d6f3"/>
+        <path d="M-70 15h54v33h-54ZM0 15h58M0 27h48M0 39h36"/>
+      </g>}
+      {index === 4 && <g transform="rotate(-12 160 120)">
+        <path d="M198 164l61 76 18-15-61-76Z" fill="#98caeb"/>
+        <circle cx="160" cy="120" r="76" fill="#a6d6f3"/>
+        <circle cx="160" cy="120" r="65" fill="#f6fcff"/>
+        <path d="M117 147l32-32 22 15 33-34m-22 0h22v22"/>
+        {[ [117,147], [149,115], [171,130] ].map(([x,y]) => <circle key={x} cx={x} cy={y} r="4" fill="#98caeb"/>)}
+      </g>}
     </svg>
   );
 }
@@ -59,17 +73,26 @@ export default function Portfolio() {
       <section id="About" className={s.split}>
         <div><p className={s.label}>01 / About</p><h2>Shujaat Ali<br/>Rehmat</h2></div>
         <div className={s.bio}>
-          <p>I’m a web developer and creative content specialist based in Rawalpindi and Islamabad, Pakistan.</p>
+          <p>I’m a full-stack developer based in Rawalpindi and Islamabad, Pakistan.</p>
           <p>Since 2022, I’ve worked remotely with international clients on more than 80 websites and landing pages. I build WordPress and Next.js sites, improve search visibility and create graphics and videos for social media campaigns.</p>
           <a href="#contact">Get in touch ↓</a>
         </div>
       </section>
       <section id="Work" className={s.work}>
-        <p className={s.label}>02 / Selected work</p>
+        <p className={s.label}>02 / Expertise</p>
         <h2>What I build</h2>
         <div className={s.gallery}>
-          {work.map(([label,title,copy],i)=><article key={title}>
-            <Drawing index={i}/><p className={s.label}>{label}</p><h3>{title}</h3><p>{copy}</p>
+          <article className={s.primary}>
+            <Drawing index={1}/>
+            <div>
+              <p className={s.label}>01 / Primary focus</p>
+              <h3>Full-Stack Development</h3>
+              <p>I build responsive web applications with React.js, Next.js and JavaScript. At Webloop, I turned designs into reusable frontend components and tested them across screen sizes.</p>
+              <p>My backend work focuses on WordPress. At AONEPOS, I customize themes and build plugins using PHP to give teams features they can manage themselves.</p>
+            </div>
+          </article>
+          {specialties.map(({art,title,copy},i)=><article key={title}>
+            <Drawing index={art}/><p className={s.label}>0{i+2} / Specialization</p><h3>{title}</h3><p>{copy}</p>
           </article>)}
         </div>
       </section>

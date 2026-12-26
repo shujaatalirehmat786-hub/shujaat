@@ -83,17 +83,15 @@ export default function GlassHero() {
         <div className="orbit absolute rounded-full" />
       </div>
       <SiteHeader topic={topic} />
-      <p className="slogan relative">
-        <span className="block">Building</span>{" "}
-        <span className="block">Beyond</span>{" "}
-        <span className="block">Possible.</span>
-      </p>
+      <h1 id="headline" className="slogan relative">
+        <span className="block identity">Shujaat Ali Rehmat<span className="sr-only"> — </span></span>
+        <span className="block">Full-Stack</span>{" "}
+        <span className="block">Developer</span>
+      </h1>
       <div className="intro relative">
-        <h1 id="headline">Freelance WordPress &amp; Next.js Developer</h1>
         <p>
-          I’m Shujaat Ali Rehmat.{" "}
           <span className="intro-detail">Since 2022, I’ve worked on more than 80 websites and landing pages. </span>
-          <span className="intro-services">I build online stores, fix slow WordPress sites and help apartment teams turn social campaigns into leasing inquiries.</span>
+          <span className="intro-services">I build fast Next.js websites, custom WordPress features and WooCommerce stores.</span>
           <span className="intro-detail intro-location"> Based in Pakistan, I work with clients worldwide.</span>
         </p>
         <Action href="#Work">Explore my work</Action>

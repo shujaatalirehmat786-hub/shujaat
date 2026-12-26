@@ -1,11 +1,14 @@
-# Shujaat Ali Rehmat
+# Shujaat Ali Rehmat — Full-Stack Developer
 
 [Portfolio](https://www.shujaatalirehmat.com/) · Rawalpindi and Islamabad, Pakistan · Remote work with international clients
 
-## Services
+## Expertise
+
+- Full-stack development. React.js and Next.js interfaces and custom WordPress backend features.
+- WordPress development. Elementor Pro, ACF, WooCommerce, custom themes, plugins and maintenance.
+- Digital marketing. Technical and on-page SEO, analytics and lead generation.
 
 - Social media marketing. Content planning and Meta Ads for apartment communities in Dallas and DeSoto, Texas.
-- Web development. Responsive WordPress and Next.js sites, custom themes and plugins, WooCommerce, technical SEO and site maintenance.
 - Graphic design. Social posts, ads and website graphics in Figma, Photoshop and Illustrator.
 
 ## Experience
